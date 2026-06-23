@@ -1,0 +1,39 @@
+name: Generate README Visual
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/generate-readme-hero.js'
+      - '.github/workflows/readme-visual.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Generate README Visual
+        run: node scripts/generate-readme-hero.js
+
+      - name: Commit and Push if Changed
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/readme/phyverse-hero.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: auto-generate updated README visual asset [skip ci]"
+            git push
+          else
+            echo "No changes in README visual asset."
+          fi
