@@ -202,12 +202,12 @@ export default function WorldsGrid() {
           </Link>
         </div>
 
-        {/* 7-Column Horizontal Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
+        {/* Responsive Centered Flex Grid */}
+        <div className="flex flex-wrap justify-center gap-4">
           {worlds.map((world, idx) => (
             <div
               key={idx}
-              className="bg-white border-2 border-brand-border rounded-2xl p-4 shadow-xs hover:shadow-md transition-all hover:-translate-y-1 flex flex-col justify-between items-start min-h-[300px] group"
+              className="bg-white border-2 border-brand-border rounded-2xl p-4 shadow-xs hover:shadow-md transition-all hover:-translate-y-1 flex flex-col justify-between items-start min-h-[300px] w-full sm:w-[calc(50%-8px)] md:w-[calc(25%-12px)] lg:w-[calc(14.28%-14px)] group"
             >
               <div className="w-full">
                 {/* Illustration Box */}
